@@ -1,0 +1,111 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 0.01em;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 19px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Coluna do tabuleiro: o lado do quadrado respeita a largura e a altura da janela. */
+.board-column {
+  --board-size: min(100%, calc(100vh - 56px - 40px - 2 * 56px - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: var(--board-size);
+  min-width: 280px;
+  margin: 0 auto;
+}
+
+.board-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.board-host {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+@media (max-width: 1180px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 290px;
+  }
+  .board-column {
+    grid-column: 1;
+    grid-row: 1;
+    --board-size: min(100%, calc(100vh - 56px - 40px - 2 * 56px - 24px));
+  }
+  .layout > .panel:first-child {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .layout > .panel:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+  .board-column,
+  .layout > .panel:first-child,
+  .layout > .panel:last-child {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .board-column {
+    --board-size: 100%;
+    order: -1;
+  }
+}

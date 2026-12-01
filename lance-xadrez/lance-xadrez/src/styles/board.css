@@ -1,0 +1,111 @@
+/* ------------------------------------------------------------ temas de tabuleiro
+   Escolhidos por <body data-board="...">. Cada tema só define duas variáveis. */
+body[data-board='slate'] {
+  --sq-light: #aebcd0;
+  --sq-dark: #5b7aa6;
+}
+
+body[data-board='graphite'] {
+  --sq-light: #8e93a0;
+  --sq-dark: #4a4f5c;
+}
+
+body[data-board='brown'] {
+  --sq-light: #f0d9b5;
+  --sq-dark: #b58863;
+}
+
+body[data-board='wood'] {
+  --sq-light: #dcb87f;
+  --sq-dark: #a8733c;
+}
+
+body[data-board='green'] {
+  --sq-light: #eeeed2;
+  --sq-dark: #769656;
+}
+
+/* Xadrez 8×8 desenhado com um único conic-gradient (ladrilho de 2×2 casas). a1 é escura. */
+.board-host cg-board {
+  background-color: var(--sq-light);
+  background-image: conic-gradient(
+    var(--sq-dark) 25%,
+    var(--sq-light) 0 50%,
+    var(--sq-dark) 0 75%,
+    var(--sq-light) 0
+  );
+  background-size: 25% 25%;
+  border-radius: 0;
+}
+
+/* Textura leve de veios para o tema madeira */
+body[data-board='wood'] .board-host cg-board {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 2px, transparent 2px 7px),
+    conic-gradient(
+      var(--sq-dark) 25%,
+      var(--sq-light) 0 50%,
+      var(--sq-dark) 0 75%,
+      var(--sq-light) 0
+    );
+  background-size:
+    100% 100%,
+    25% 25%;
+}
+
+/* ------------------------------------------------------------ coordenadas */
+.board-host coords {
+  color: var(--coord-color);
+  font-weight: 650;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.45);
+}
+
+/* ------------------------------------------------------------ destaques (azul + grafite) */
+.board-host cg-board square.last-move {
+  background-color: rgba(59, 130, 246, 0.42);
+}
+
+.board-host cg-board square.selected {
+  background-color: rgba(59, 130, 246, 0.55);
+}
+
+/* Xeque: brilho radial vermelho sobre o rei */
+.board-host cg-board square.check {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(239, 68, 68, 1) 0%,
+    rgba(220, 38, 38, 0.85) 25%,
+    rgba(185, 28, 28, 0) 89%,
+    rgba(185, 28, 28, 0) 100%
+  );
+}
+
+/* Destinos válidos: ponto azul; casa ocupada (captura) vira anel */
+.board-host cg-board square.move-dest {
+  background: radial-gradient(rgba(37, 99, 235, 0.55) 22%, transparent 24%);
+}
+
+.board-host cg-board square.move-dest.oc {
+  background: radial-gradient(transparent 0%, transparent 78%, rgba(37, 99, 235, 0.6) 80%);
+}
+
+.board-host cg-board square.move-dest:hover {
+  background: rgba(59, 130, 246, 0.5);
+}
+
+/* Premove: mesma linguagem visual, em tom mais frio/escuro para diferenciar do lance normal */
+.board-host cg-board square.premove-dest {
+  background: radial-gradient(rgba(30, 64, 175, 0.7) 22%, transparent 24%);
+}
+
+.board-host cg-board square.premove-dest.oc {
+  background: radial-gradient(transparent 0%, transparent 78%, rgba(30, 64, 175, 0.75) 80%);
+}
+
+.board-host cg-board square.premove-dest:hover {
+  background: rgba(30, 64, 175, 0.55);
+}
+
+.board-host cg-board square.current-premove {
+  background-color: rgba(30, 64, 175, 0.6);
+}

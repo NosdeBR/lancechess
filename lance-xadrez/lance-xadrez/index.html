@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Lance Xadrez</title>
+  </head>
+  <body data-board="slate" data-pieces="cburnett">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♞</span> Lance Xadrez</div>
+      <div class="topbar-right">
+        <span id="account-label" class="muted">Desconectado</span>
+        <button id="logout-btn" class="btn btn-ghost btn-sm" hidden>Sair</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Coluna esquerda: conta, matchmaking, aparência -->
+      <aside class="panel">
+        <section class="card" id="auth-card">
+          <h2>Conectar ao Lichess</h2>
+          <p class="muted small">
+            Crie um token pessoal com o escopo <code>board:play</code> e cole abaixo.
+            <a
+              href="https://lichess.org/account/oauth/token/create?scopes[]=board:play&description=Lance+Xadrez"
+              target="_blank"
+              rel="noopener"
+              >Gerar token</a
+            >
+          </p>
+          <form id="auth-form" class="stack">
+            <input id="token-input" type="password" autocomplete="off" placeholder="lip_..." required />
+            <button class="btn btn-primary" type="submit">Conectar</button>
+          </form>
+        </section>
+
+        <section class="card" id="seek-card" hidden>
+          <h2>Nova partida</h2>
+          <div id="time-grid" class="time-grid" role="radiogroup" aria-label="Controle de tempo"></div>
+
+          <div class="field">
+            <span class="label">Tipo</span>
+            <div class="segmented" id="rated-toggle" role="radiogroup" aria-label="Tipo de partida">
+              <button type="button" data-rated="false" role="radio">Casual</button>
+              <button type="button" data-rated="true" role="radio">Ranqueada</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">Faixa de rating (opcional)</span>
+            <div class="range-row">
+              <input id="rating-min" type="number" inputmode="numeric" min="0" max="4000" step="50" placeholder="mín" />
+              <span class="muted">até</span>
+              <input id="rating-max" type="number" inputmode="numeric" min="0" max="4000" step="50" placeholder="máx" />
+            </div>
+          </div>
+
+          <button id="play-btn" class="btn btn-primary btn-lg" type="button">Jogar</button>
+          <button id="cancel-seek-btn" class="btn btn-ghost" type="button" hidden>Cancelar busca</button>
+          <p id="seek-status" class="muted small" role="status"></p>
+        </section>
+
+        <section class="card">
+          <h2>Aparência</h2>
+          <label class="field">
+            <span class="label">Tabuleiro</span>
+            <select id="board-theme">
+              <option value="slate">Azul / Slate</option>
+              <option value="graphite">Grafite</option>
+              <option value="brown">Marrom</option>
+              <option value="wood">Madeira</option>
+              <option value="green">Verde</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="label">Peças</span>
+            <select id="piece-set">
+              <option value="cburnett">Cburnett</option>
+              <option value="merida">Merida</option>
+              <option value="alpha">Alpha</option>
+            </select>
+          </label>
+        </section>
+      </aside>
+
+      <!-- Centro: tabuleiro -->
+      <section class="board-column">
+        <div class="player-bar" id="top-bar">
+          <div class="player-info">
+            <span class="player-name" id="top-name">—</span>
+            <span class="muted" id="top-rating"></span>
+          </div>
+          <div class="clock" id="top-clock">--:--</div>
+        </div>
+
+        <div class="board-wrap">
+          <div id="board" class="board-host"></div>
+          <div id="promotion" class="promotion" hidden></div>
+          <div id="result-banner" class="result-banner" hidden></div>
+        </div>
+
+        <div class="player-bar" id="bottom-bar">
+          <div class="player-info">
+            <span class="player-name" id="bottom-name">—</span>
+            <span class="muted" id="bottom-rating"></span>
+          </div>
+          <div class="clock" id="bottom-clock">--:--</div>
+        </div>
+      </section>
+
+      <!-- Direita: estado da partida e lances -->
+      <aside class="panel">
+        <section class="card">
+          <h2>Partida</h2>
+          <p id="game-status" class="muted">Nenhuma partida em andamento.</p>
+          <p id="premove-hint" class="premove-hint" hidden></p>
+          <div class="actions">
+            <button id="draw-btn" class="btn" type="button" hidden>Oferecer empate</button>
+            <button id="draw-no-btn" class="btn btn-ghost" type="button" hidden>Recusar empate</button>
+            <button id="abort-btn" class="btn" type="button" hidden>Abortar</button>
+            <button id="resign-btn" class="btn btn-danger" type="button" hidden>Abandonar</button>
+          </div>
+        </section>
+
+        <section class="card moves-card">
+          <h2>Lances</h2>
+          <div id="moves" class="moves" aria-live="polite"></div>
+        </section>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast" role="alert" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
